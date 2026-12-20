@@ -14,9 +14,11 @@ Inspired by monolithic split-clamp rear-bolted MP5 flared magwells:
   - Twin cylindrical rear clamping bosses sized for 1x M3 x 30 mm T10 Torx
     or SHCS screw (left-rear counterbore) and 1x M3 DIN 985 nyloc locknut
     (right-rear captive hex pocket).
-  - Compact 11.5 mm vertical drop below the steel magwell clears Magpul D50
+  - Compact 10.5 mm vertical drop below the steel magwell clears Magpul D50
     drums and standard curved/straight steel and polymer magazines while
-    expanding the magazine catch mouth area by ~2.4x.
+    expanding the magazine catch mouth area by ~2.1x; slim flush rear wall
+    and forward-tucked M3 bolt keep the paddle mag release completely behind
+    the bolt with unobstructed forward travel.
   - 100% support-free upright printing (Z = 0 = wide bottom funnel rim on
     the build plate); continuous XY-plane filament perimeters wrap around
     the clamping hoop and screw bosses for maximum strength.
@@ -71,56 +73,56 @@ PARAMS = {
     "recv_body_x": 40.2,     # Upper collar length above rolled steel lip
     "recv_body_y": 27.2,     # Upper collar width above rolled steel lip
     "recv_body_r": 3.2,      # Upper collar corner radius
-    "recv_lip_x": 43.2,      # Capture pocket length around rolled steel lip
+    "recv_lip_x": 43.0,      # Capture pocket length around rolled steel lip
     "recv_lip_y": 30.2,      # Capture pocket width around rolled steel lip
     "recv_lip_r": 4.2,       # Capture pocket corner radius
 
     # Vertical zones (Z = 0 on build plate, funnel rim down)
-    "z_seat": 11.5,          # Steel magwell bottom rim seat shelf (drop height)
-    "z_lip_top": 16.2,       # Top of rolled-lip capture pocket
-    "z_hook_top": 17.8,      # Top of 43-deg inward retention hook transition
-    "z_side_low": 19.6,      # Lowered mid-side rim (sling eyelet clearance)
-    "z_rear_rim": 22.5,      # Rear side shoulder height
-    "z_front_rim": 23.5,     # Front wraparound collar height
+    "z_seat": 10.5,          # Compact 10.5 mm drop (clears D50 drums)
+    "z_lip_top": 15.2,       # Top of rolled-lip capture pocket (4.7 mm tall)
+    "z_hook_top": 16.8,      # Top of ~43-deg inward retention hook transition
+    "z_side_low": 19.0,      # Lowered mid-side rim (sling eyelet clearance)
+    "z_rear_rim": 22.2,      # Rear corner boss shoulder height
+    "z_front_rim": 23.0,     # Front wraparound collar height
 
-    # Flared funnel bottom mouth (at Z = 0)
-    "mouth_x": 54.3,         # Bottom catch mouth length (X)
-    "mouth_y": 39.0,         # Bottom catch mouth width (Y)
-    "mouth_r": 6.5,          # Bottom catch mouth corner radius
-    "mouth_x_off": 1.35,     # Shift forward (+X) to keep rear face compact
+    # Flared funnel bottom mouth (at Z = 0): bold front/side flare, slim rear
+    "mouth_x": 47.5,         # X in [-20.0, +27.5] (+8.7 mm front, +1.2 mm rear)
+    "mouth_y": 38.4,         # Y in [-19.2, +19.2] (+6.9 mm per side)
+    "mouth_r": 6.0,          # Bottom catch mouth corner radius
+    "mouth_x_off": 3.75,     # Shifts flare forward so rear stays compact
 
-    # Outer body loft stations (asymmetric X keeps rear flush w/ clamp bosses)
-    "outer_bot_x": 63.0,
-    "outer_bot_y": 46.0,
-    "outer_bot_r": 8.0,
-    "outer_bot_x_off": 1.5,
+    # Outer body shell loft (compact vertical rear face at X ≈ -23.4 mm)
+    "outer_bot_x": 55.2,     # X in [-23.4, +31.8]
+    "outer_bot_y": 45.4,     # Y in [-22.7, +22.7]
+    "outer_bot_r": 7.5,
+    "outer_bot_x_off": 4.2,
 
-    "outer_mid_x": 53.0,
-    "outer_mid_y": 38.4,
-    "outer_mid_r": 6.2,
-    "outer_mid_x_off": 0.3,
+    "outer_mid_x": 50.0,     # X in [-23.6, +26.4]
+    "outer_mid_y": 38.2,     # Y in [-19.1, +19.1]
+    "outer_mid_r": 5.8,
+    "outer_mid_x_off": 1.4,
 
-    "outer_top_x": 48.4,
-    "outer_top_y": 34.8,
-    "outer_top_r": 5.0,
-    "outer_top_x_off": 0.2,
+    "outer_top_x": 47.6,     # X in [-23.4, +24.2]
+    "outer_top_y": 34.8,     # Y in [-17.4, +17.4]
+    "outer_top_r": 4.8,
+    "outer_top_x_off": 0.4,
 
-    # Twin rear M3 clamping bosses (-X)
-    "boss_x": -25.2,         # Rear edge at -29.95 mm (flush w/ -30.0 mm skirt)
-    "boss_z": 17.5,          # Vertical center aligned with hook/collar zone
-    "boss_r": 4.75,          # Ø 9.5 mm cylindrical clamping boss
-    "boss_y_outer": 17.5,    # Outer Y extent (±17.5 mm = 35.0 mm total span)
+    # Compact, high, forward-tucked twin rear M3 clamping bosses (-X corners)
+    "boss_x": -23.0,         # M3 shaft X in [-24.5, -21.5], clears paddle behind it
+    "boss_z": 18.0,          # High up beneath mag catch housing
+    "boss_r": 4.25,          # Ø 8.5 mm boss (rear tangent -27.25 mm; beefy walls)
+    "boss_y_outer": 17.4,    # Outer Y extent (±17.4 mm = 34.8 mm flush w/ collar)
 
-    # Two-stage rear split & paddle magazine release clearance
-    "paddle_gap_y": 14.4,    # Upper open window width (Y in [-7.2, +7.2])
+    # Two-stage rear split & unobstructed paddle magazine release window
+    "paddle_gap_y": 15.0,    # Upper open window width (Y in [-7.5, +7.5])
     "split_gap": 2.0,        # Full-height clamp slot width (Y in [-1.0, +1.0])
 
     # M3 hardware (1x M3 x 30 mm T10 Torx/SHCS + 1x M3 DIN 985 nyloc nut)
     "m3_hole_d": 3.4,        # M3 through-bore clearance diameter
-    "m3_cbore_d": 6.2,       # Left (+Y) circular screw head counterbore
-    "m3_cbore_depth": 4.0,   # Counterbore depth from Y = +17.5 to +13.5
+    "m3_cbore_d": 6.0,       # Left (+Y) circular screw head counterbore
+    "m3_cbore_depth": 3.8,   # Counterbore depth from Y = +17.4 to +13.6
     "m3_nut_af": 5.75,       # Right (-Y) M3 hex locknut pocket across-flats
-    "m3_nut_depth": 4.8,     # Hex pocket depth from Y = -17.5 to -12.7
+    "m3_nut_depth": 4.6,     # Hex pocket depth from Y = -17.4 to -12.8
 
     # Front weld-seam relief notch
     "front_notch_r": 3.0,    # Centered semicircular notch radius
@@ -128,7 +130,7 @@ PARAMS = {
 
 
 def build_magwell(p=PARAMS):
-    """Build the monolithic split-clamp flared HK MP5 magwell."""
+    """Build the monolithic split-clamp flared HK MP5 magwell (v2 compact rear)."""
     z_seat = p["z_seat"]
     z_lip_top = p["z_lip_top"]
     z_hook_top = p["z_hook_top"]
@@ -144,8 +146,8 @@ def build_magwell(p=PARAMS):
 
     with BuildPart() as mw:
         # ---------------------------------------------------------------------
-        # 1. Outer Body Shell (2-stage loft: steep lower flare + upper collar)
-        #    All exterior walls lean inward as Z increases -> zero overhang.
+        # 1. Outer Body Shell (2-stage loft: steep front/side flare, slim rear)
+        #    All exterior walls lean inward or stay vertical -> zero overhang.
         # ---------------------------------------------------------------------
         with BuildSketch(Plane.XY.offset(0.0)) as sk_ob:
             with Locations((p["outer_bot_x_off"], 0.0)):
@@ -164,14 +166,14 @@ def build_magwell(p=PARAMS):
         loft([sk_om2.sketch, sk_ot.sketch])
 
         # ---------------------------------------------------------------------
-        # 2. Twin Rear M3 Clamping Bosses (-X) with 45-deg Underside Gussets
-        #    Built full-width first, then split by paddle cutout & clamp slot.
-        #    Plane.XZ maps 2D (x, y) -> 3D (X, Y_plane, Z), extrude goes -Y.
+        # 2. Compact Rear M3 Clamping Bosses (-X) with 45-deg Underside Gussets
+        #    Gussets merge smoothly into the -23.4 mm rear wall above Z = 11.2
+        #    so nothing protrudes behind the skirt in the paddle-swing zone.
         # ---------------------------------------------------------------------
         inv_sqrt2 = 1.0 / math.sqrt(2.0)
         bx_45 = boss_x - boss_r * inv_sqrt2
         bz_45 = boss_z - boss_r * inv_sqrt2
-        gusset_z_bot = 8.2
+        gusset_z_bot = 11.2
         gusset_x_bot = bx_45 + (bz_45 - gusset_z_bot)  # exact 45-deg slope inward
 
         with BuildSketch(Plane.XZ.offset(-boss_y_outer)) as sk_boss_cyl:
@@ -179,7 +181,6 @@ def build_magwell(p=PARAMS):
                 Circle(boss_r)
         extrude(sk_boss_cyl.sketch, amount=boss_span_y)
 
-        # Solid fusion gusset supporting the lower 45-deg arc into the rear wall
         with BuildSketch(Plane.XZ.offset(-boss_y_outer)) as sk_boss_gusset:
             Polygon(
                 (bx_45, bz_45),
@@ -192,10 +193,9 @@ def build_magwell(p=PARAMS):
         extrude(sk_boss_gusset.sketch, amount=boss_span_y)
 
         # ---------------------------------------------------------------------
-        # 3. Interior Cavity Cuts (overlap 0.02 mm across transitions to prevent
-        #    coplanar boolean glitches in OpenCASCADE)
+        # 3. Interior Cavity Cuts (0.04 mm overlaps prevent coplanar OCCT errors)
         # ---------------------------------------------------------------------
-        # 3a. Continuous 4-sided flared funnel (Z = -0.2 -> z_seat)
+        # 3a. 4-sided flared funnel (bold front/side ramps, slim steep rear)
         with BuildSketch(Plane.XY.offset(-0.2)) as sk_fn_bot:
             with Locations((p["mouth_x_off"], 0.0)):
                 RectangleRounded(p["mouth_x"], p["mouth_y"], p["mouth_r"])
@@ -229,20 +229,20 @@ def build_magwell(p=PARAMS):
             Polygon(
                 (-11.0, z_side_low),
                 (10.5, z_side_low),
-                (14.9, z_side_low + 4.4),
-                (14.9, z_front_rim + 6.0),
-                (-15.4, z_front_rim + 6.0),
-                (-15.4, z_side_low + 4.4),
+                (14.5, z_side_low + 4.0),
+                (14.5, z_front_rim + 6.0),
+                (-15.0, z_front_rim + 6.0),
+                (-15.0, z_side_low + 4.0),
             )
         extrude(sk_side_step.sketch, amount=52.0, mode=Mode.SUBTRACT)
 
-        # 4b. Rear shoulder cap at Z = 22.5 (blends cleanly with Z = 22.25 bosses)
+        # 4b. Rear shoulder cap at Z = 22.2 (blends cleanly with Z = 22.25 bosses)
         with BuildSketch(Plane.XZ.offset(-26.0)) as sk_rear_cap:
             Polygon(
-                (-34.0, z_rear_rim),
+                (-32.0, z_rear_rim),
                 (-13.0, z_rear_rim),
                 (-13.0, z_front_rim + 6.0),
-                (-34.0, z_front_rim + 6.0),
+                (-32.0, z_front_rim + 6.0),
             )
         extrude(sk_rear_cap.sketch, amount=52.0, mode=Mode.SUBTRACT)
 
@@ -250,31 +250,32 @@ def build_magwell(p=PARAMS):
         with BuildSketch(Plane.YZ.offset(16.0)) as sk_notch:
             with Locations((0.0, z_front_rim + 0.3)):
                 Circle(p["front_notch_r"])
-        extrude(sk_notch.sketch, amount=14.0, mode=Mode.SUBTRACT)
+        extrude(sk_notch.sketch, amount=12.0, mode=Mode.SUBTRACT)
 
         # ---------------------------------------------------------------------
         # 5. Two-Stage Rear Split & Paddle Mag Release Clearance (-X)
         # ---------------------------------------------------------------------
         paddle_half = p["paddle_gap_y"] / 2.0
-        # 5a. Wide upper paddle-release window (Z >= z_seat)
+        # 5a. Wide upper paddle/catch-housing window (Z >= z_seat)
         with BuildSketch(Plane.XY.offset(z_seat)) as sk_paddle:
-            with Locations((-26.25, 0.0)):
-                Rectangle(17.5, p["paddle_gap_y"])
+            with Locations((-24.75, 0.0)):
+                Rectangle(14.5, p["paddle_gap_y"])
         extrude(sk_paddle.sketch, amount=18.0, mode=Mode.SUBTRACT)
 
-        # Gentle rear finger-sweep bevel below the paddle cutout (upward-facing)
+        # Gentle rear paddle-swing bevel below the bolt window (upward-facing)
         with BuildSketch(Plane.XZ.offset(-paddle_half)) as sk_paddle_bevel:
             Polygon(
-                (-24.8, z_seat + 0.2),
-                (-31.5, z_seat + 0.2),
-                (-31.5, 9.2),
+                (-21.8, z_seat + 0.2),
+                (-25.0, z_seat + 0.2),
+                (-25.0, 8.8),
+                (-24.2, 8.8),
             )
         extrude(sk_paddle_bevel.sketch, amount=p["paddle_gap_y"], mode=Mode.SUBTRACT)
 
         # 5b. Narrow full-height clamp split slot down through Z = 0 funnel rim
         with BuildSketch(Plane.XY.offset(-1.0)) as sk_split:
-            with Locations((-26.25, 0.0)):
-                Rectangle(17.5, p["split_gap"])
+            with Locations((-24.75, 0.0)):
+                Rectangle(14.5, p["split_gap"])
         extrude(sk_split.sketch, amount=30.0, mode=Mode.SUBTRACT)
 
         # ---------------------------------------------------------------------
@@ -282,16 +283,11 @@ def build_magwell(p=PARAMS):
         #    +Y (left boss)  = circular screw-head counterbore (T10 Torx / SHCS)
         #    -Y (right boss) = captive DIN 985 M3 hex locknut pocket
         # ---------------------------------------------------------------------
-        # 6a. Full through-bore (Ø 3.4 mm)
         with BuildSketch(Plane.XZ.offset(-(boss_y_outer + 1.0))) as sk_bolt:
             with Locations((boss_x, boss_z)):
                 Circle(p["m3_hole_d"] / 2.0)
         extrude(sk_bolt.sketch, amount=boss_span_y + 2.0, mode=Mode.SUBTRACT)
 
-        # 6b. Left (+Y) circular screw-head counterbore (4.0 mm deep)
-        #     Note: Plane.XZ.offset(+boss_y_outer) puts the sketch at Y = -boss_y_outer,
-        #     and Plane.XZ.offset(-boss_y_outer) puts it at Y = +boss_y_outer!
-        #     Let's use explicit origin Planes to be 100% unambiguous!
         left_cb_plane = Plane(
             origin=(boss_x, boss_y_outer + 1.0, boss_z),
             x_dir=(-1, 0, 0),
@@ -301,8 +297,7 @@ def build_magwell(p=PARAMS):
             Circle(p["m3_cbore_d"] / 2.0)
         extrude(sk_cb.sketch, amount=p["m3_cbore_depth"] + 1.0, mode=Mode.SUBTRACT)
 
-        # 6c. Right (-Y) captive hex locknut pocket (vertex pointing +Z for
-        #     clean support-free bridging across the top of the pocket)
+        # Vertex pointing +Z for clean support-free bridging across top of pocket
         nut_radius = p["m3_nut_af"] / math.sqrt(3.0)
         right_nut_plane = Plane(
             origin=(boss_x, -boss_y_outer - 1.0, boss_z),
@@ -315,29 +310,26 @@ def build_magwell(p=PARAMS):
 
         # ---------------------------------------------------------------------
         # 7. Exterior Trapezoidal Styling Facets on Both Side Walls (±Y)
-        #    0.95 mm recess tilted parallel to the lower flare wall (leaves
-        #    > 3.5 mm solid wall thickness everywhere)
+        #    0.85 mm recess tilted parallel to the lower flare wall
         # ---------------------------------------------------------------------
-        slope_dy_dz = (p["outer_mid_y"] - p["outer_bot_y"]) / (2.0 * z_seat)  # -0.3304
-        wall_ang_deg = math.degrees(math.atan(-slope_dy_dz))                   # 18.28 deg
-        facet_depth = 0.95
+        slope_dy_dz = (p["outer_mid_y"] - p["outer_bot_y"]) / (2.0 * z_seat)  # -0.3429
+        wall_ang_deg = math.degrees(math.atan(-slope_dy_dz))                   # 18.92 deg
+        facet_depth = 0.85
         for side in (-1.0, 1.0):
-            # Reference point on outer wall at Z = 6.2 mm
-            z_ref = 6.2
+            z_ref = 5.6
             y_surf = p["outer_bot_y"] / 2.0 + slope_dy_dz * z_ref
             ang = math.radians(wall_ang_deg)
             ny = math.cos(ang)
             nz = math.sin(ang)
-            # Plane normal pointing outward from the sloped side face
             if side > 0:
-                p_origin = (0.5, y_surf + 0.5 * ny, z_ref + 0.5 * nz)
+                p_origin = (2.5, y_surf + 0.5 * ny, z_ref + 0.5 * nz)
                 facet_plane = Plane(
                     origin=p_origin,
                     x_dir=(1.0, 0.0, 0.0),
                     z_dir=(0.0, ny, nz),
                 )
             else:
-                p_origin = (0.5, -(y_surf + 0.5 * ny), z_ref + 0.5 * nz)
+                p_origin = (2.5, -(y_surf + 0.5 * ny), z_ref + 0.5 * nz)
                 facet_plane = Plane(
                     origin=p_origin,
                     x_dir=(-1.0, 0.0, 0.0),
@@ -345,10 +337,10 @@ def build_magwell(p=PARAMS):
                 )
             with BuildSketch(facet_plane) as sk_facet:
                 Polygon(
-                    (-13.5, -2.5),
-                    (14.0, -2.5),
-                    (11.2, 2.5),
-                    (-11.5, 2.5),
+                    (-11.0, -2.2),
+                    (14.5, -2.2),
+                    (12.0, 2.2),
+                    (-9.5, 2.2),
                 )
             extrude(sk_facet.sketch, amount=-(facet_depth + 0.5), mode=Mode.SUBTRACT)
 
@@ -359,11 +351,11 @@ def build_magwell(p=PARAMS):
             e for e in mw.edges()
             if abs(e.center().Z) < 0.05
             and e.bounding_box().size.Z < 0.1
-            and not (abs(e.center().Y) < 1.2 and e.center().X < -24.0)
+            and not (abs(e.center().Y) < 1.2 and e.center().X < -19.0)
             and (
                 abs(e.center().Y) > 21.0
-                or e.center().X > 30.0
-                or e.center().X < -28.0
+                or e.center().X > 29.5
+                or e.center().X < -22.2
             )
         ]
         if bot_outer_edges:
@@ -376,11 +368,11 @@ def build_magwell(p=PARAMS):
             e for e in mw.edges()
             if abs(e.center().Z) < 0.05
             and e.bounding_box().size.Z < 0.1
-            and not (abs(e.center().Y) < 2.2 and e.center().X < -23.5)
+            and not (abs(e.center().Y) < 2.2 and e.center().X < -18.5)
             and (
-                (17.5 < abs(e.center().Y) < 20.5)
-                or (26.5 < e.center().X < 29.8)
-                or (-27.0 < e.center().X < -24.0)
+                (17.0 < abs(e.center().Y) < 20.4)
+                or (25.5 < e.center().X < 28.8)
+                or (-21.5 < e.center().X < -19.2)
             )
         ]
         if bot_inner_edges:
@@ -394,10 +386,11 @@ def build_magwell(p=PARAMS):
 
 def build_reference_mp5_assembly(p=PARAMS):
     """
-    Build simplified representative HK MP5 steel magwell skirt, sling eyelet,
-    paddle release lever, and M3 x 30 mm hardware for visual fit verification.
+    Build simplified representative HK MP5 stamped steel magwell skirt,
+    welded magazine catch housing, trigger-housing front push-pin shelf,
+    sling eyelet, paddle release lever (positioned BEHIND the M3 bolt as on
+    the real firearm), and M3 x 30 mm hardware for visual fit verification.
     """
-    # Representative stamped steel MP5 magwell (1.2 mm sheet steel)
     steel_in_x = 36.5
     steel_in_y = 23.5
     steel_in_r = 2.2
@@ -429,31 +422,44 @@ def build_reference_mp5_assembly(p=PARAMS):
             RectangleRounded(steel_in_x, steel_in_y, steel_in_r)
         extrude(sk_sin.sketch, amount=39.0, mode=Mode.SUBTRACT)
 
-        # Left-side (+Y) stamped sling eyelet block clearing stepped rim
-        with BuildSketch(Plane.XY.offset(21.4)) as sk_sling:
+        # Left-side (+Y) stamped sling eyelet block clearing lowered stepped rim
+        with BuildSketch(Plane.XY.offset(20.8)) as sk_sling:
             with Locations((2.0, steel_out_y / 2.0 + 2.8)):
                 RectangleRounded(12.0, 5.6, 2.0)
         extrude(sk_sling.sketch, amount=10.5)
         with BuildSketch(Plane.YZ.offset(-3.0)) as sk_sl_hole:
-            with Locations((steel_out_y / 2.0 + 2.8, 26.6)):
+            with Locations((steel_out_y / 2.0 + 2.8, 26.0)):
                 Circle(2.2)
         extrude(sk_sl_hole.sketch, amount=10.0, mode=Mode.SUBTRACT)
 
-    # Rear paddle magazine release lever sitting inside the 14.4 mm rear cutout,
-    # directly behind the steel magwell wall and forward of the M3 screw shaft
+        # Welded steel magazine catch housing above M3 bolt (X in [-28.5, -19.45])
+        with BuildSketch(Plane.XY.offset(21.6)) as sk_ch:
+            with Locations((-23.975, 0.0)):
+                RectangleRounded(9.05, 12.4, 1.5)
+        extrude(sk_ch.sketch, amount=11.4)
+
+    # Trigger housing front push-pin shelf (X in [-36.0, -28.0], clears boss -27.25)
+    with BuildPart() as lower_shelf:
+        with BuildSketch(Plane.XY.offset(21.8)) as sk_ls:
+            with Locations((-32.0, 0.0)):
+                RectangleRounded(8.0, 27.0, 3.0)
+        extrude(sk_ls.sketch, amount=11.7)
+
+    # Paddle magazine release lever hanging COMPLETELY BEHIND (-X) the M3 bolt
+    # (rear of Ø3.0 bolt is -24.5 mm; paddle front face rests at -26.4 to -26.6 mm)
     with BuildPart() as paddle:
         with BuildSketch(Plane.XZ.offset(-4.2)) as sk_pad:
             Polygon(
-                (-19.6, 29.0),
-                (-21.8, 29.0),
-                (-22.9, 17.5),
-                (-23.2, 12.2),
-                (-21.2, 12.0),
-                (-20.8, 17.5),
+                (-26.4, 22.2),
+                (-28.3, 22.2),
+                (-28.5, 11.0),
+                (-29.3, 6.2),
+                (-27.4, 6.0),
+                (-26.6, 11.0),
             )
         extrude(sk_pad.sketch, amount=8.4)
 
-    # M3 x 30 mm screw (head on left +Y boss, shaft bridging rear cutout)
+    # M3 x 30 mm screw (head on left +Y boss, shaft bridging tucked behind steel wall)
     with BuildPart() as bolt:
         bolt_plane = Plane(
             origin=(p["boss_x"], p["boss_y_outer"] - p["m3_cbore_depth"] + 3.0, p["boss_z"]),
@@ -487,7 +493,7 @@ def build_reference_mp5_assembly(p=PARAMS):
             Circle(1.5)
         extrude(sk_nh.sketch, amount=4.2, mode=Mode.SUBTRACT)
 
-    return steel.part, paddle.part, bolt.part, nut.part
+    return steel.part, lower_shelf.part, paddle.part, bolt.part, nut.part
 
 
 def write_clean_3mf(part, out_3mf_path):
@@ -738,18 +744,20 @@ def validate_and_render(part, out_3mf_path, standalone_png, installed_png, scrat
     print(f"Saved standalone render: {standalone_png}")
 
     # 4. Render installed-fit & longitudinal cutaway 4-panel preview
-    steel_p, paddle_p, bolt_p, nut_p = build_reference_mp5_assembly()
+    steel_p, lower_shelf_p, paddle_p, bolt_p, nut_p = build_reference_mp5_assembly()
     steel_m = _load_part_mesh(steel_p, os.path.join(scratch_dir, "ref_steel.stl"))
+    lower_m = _load_part_mesh(lower_shelf_p, os.path.join(scratch_dir, "ref_lower.stl"))
     paddle_m = _load_part_mesh(paddle_p, os.path.join(scratch_dir, "ref_paddle.stl"))
     bolt_m = _load_part_mesh(bolt_p, os.path.join(scratch_dir, "ref_bolt.stl"))
     nut_m = _load_part_mesh(nut_p, os.path.join(scratch_dir, "ref_nut.stl"))
 
     items_full = [
-        (verts, faces, normals, (72.0, 84.0, 98.0)),           # Magwell (slate polymer)
-        (steel_m[0], steel_m[1], steel_m[2], (142.0, 148.0, 156.0)),  # Stamped steel receiver
-        (paddle_m[0], paddle_m[1], paddle_m[2], (196.0, 118.0, 62.0)),  # Paddle release (copper accent)
-        (bolt_m[0], bolt_m[1], bolt_m[2], (208.0, 214.0, 222.0)),       # M3 x 30 screw
-        (nut_m[0], nut_m[1], nut_m[2], (208.0, 214.0, 222.0)),          # M3 nyloc locknut
+        (verts, faces, normals, (72.0, 84.0, 98.0)),                 # Magwell (slate polymer)
+        (steel_m[0], steel_m[1], steel_m[2], (142.0, 148.0, 156.0)), # Stamped steel receiver + catch housing
+        (lower_m[0], lower_m[1], lower_m[2], (52.0, 56.0, 62.0)),    # Trigger housing front shelf
+        (paddle_m[0], paddle_m[1], paddle_m[2], (196.0, 118.0, 62.0)), # Paddle release (behind bolt!)
+        (bolt_m[0], bolt_m[1], bolt_m[2], (208.0, 214.0, 222.0)),    # M3 x 30 screw
+        (nut_m[0], nut_m[1], nut_m[2], (208.0, 214.0, 222.0)),       # M3 nyloc locknut
     ]
 
     # Build true solid CAD half-section (remove Y > 0) for Panel 4 cutaway
@@ -762,11 +770,13 @@ def validate_and_render(part, out_3mf_path, standalone_png, installed_png, scrat
 
     mw_cut = _load_part_mesh(part - cut_box, os.path.join(scratch_dir, "cut_mw.stl"))
     steel_cut = _load_part_mesh(steel_p - cut_box, os.path.join(scratch_dir, "cut_steel.stl"))
+    lower_cut = _load_part_mesh(lower_shelf_p - cut_box, os.path.join(scratch_dir, "cut_lower.stl"))
     paddle_cut = _load_part_mesh(paddle_p - cut_box, os.path.join(scratch_dir, "cut_paddle.stl"))
     bolt_cut = _load_part_mesh(bolt_p - cut_box, os.path.join(scratch_dir, "cut_bolt.stl"))
     items_cut = [
         (mw_cut[0], mw_cut[1], mw_cut[2], (72.0, 84.0, 98.0)),
         (steel_cut[0], steel_cut[1], steel_cut[2], (142.0, 148.0, 156.0)),
+        (lower_cut[0], lower_cut[1], lower_cut[2], (52.0, 56.0, 62.0)),
         (paddle_cut[0], paddle_cut[1], paddle_cut[2], (196.0, 118.0, 62.0)),
         (bolt_cut[0], bolt_cut[1], bolt_cut[2], (208.0, 214.0, 222.0)),
         (nut_m[0], nut_m[1], nut_m[2], (208.0, 214.0, 222.0)),
@@ -775,9 +785,9 @@ def validate_and_render(part, out_3mf_path, standalone_png, installed_png, scrat
     fig, axes = plt.subplots(2, 2, figsize=(13, 11.2), dpi=150, facecolor="#14181f")
     fit_panels = [
         ("Left-Rear 3/4 Installed (Sling Eyelet & M3 Head Clearance)", 20, 130, items_full),
-        ("Right-Rear 3/4 Installed (Hex Locknut & Paddle Release)", 18, -132, items_full),
-        ("Bottom-Rear 3/4 Installed (Funnel Mouth & Paddle Access)", -38, 142, items_full),
-        ("Solid Y=0 Cutaway (43° Hook Over Rolled Steel Lip)", 4, 90, items_cut),
+        ("Right-Rear 3/4 Installed (Hex Locknut & Paddle Behind Bolt)", 18, -132, items_full),
+        ("Bottom-Rear 3/4 Installed (Funnel Mouth & Paddle Swing Gap)", -38, 142, items_full),
+        ("Solid Y=0 Cutaway (Paddle Completely Behind M3 Bolt & Skirt)", 4, 90, items_cut),
     ]
     for ax, (title, elev, azim, scene_items) in zip(axes.flat, fit_panels):
         img = _rasterize_multi(scene_items, elev, azim, width=680, height=580)

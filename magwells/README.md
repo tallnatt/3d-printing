@@ -6,7 +6,7 @@ Parametric `build123d` CAD designs for 3D-printable flared magwells complete wit
 
 | Platform | Folder | Compatible Firearms | Extents (X × Y × Z) | Catch Area Gain | Weight (PETG-CF / PA12) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **HK MP5 (9×19mm)** | [`hk-mp5/`](hk-mp5/README.md) | HK MP5, SP5, SP5K, Zenith ZF-5, MKE / Century AP5 & AP5-P, MAC 5 / MAC 5P, POF-5, PTR 9CT/9KT, clones | `62.6 × 45.6 × 23.5 mm` | `2.44×` (`54.3 × 39.0 mm` mouth) | ~17.6 g / ~14.3 g |
+| **HK MP5 (9×19mm)** | [`hk-mp5/`](hk-mp5/README.md) | HK MP5, SP5, SP5K, Zenith ZF-5, MKE / Century AP5 & AP5-P, MAC 5 / MAC 5P, POF-5, PTR 9CT/9KT, clones | `58.8 × 45.0 × 23.0 mm` | `2.10×` (`47.5 × 38.4 mm` mouth) | ~14.8 g / ~12.1 g |
 
 ## Shared Architecture
 - **1-Piece Split-Clamp Collar:** Monolithic C-clamp geometry hooks directly above the receiver's factory magwell rim and cinches shut with a single transverse fastener — no permanent firearm modifications required.
